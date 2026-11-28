@@ -1,0 +1,12 @@
+{
+  "appId": "com.opg.opus46",
+  "appName": "OPG",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "always",
+    "preferredContentMode": "mobile"
+  }
+}
