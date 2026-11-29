@@ -79,16 +79,26 @@ export class VillageWorld {
       this.emberEmitter = null;
     }
     for (const s of this.torchSprites) {
-      s.destroy();
+      if (s && s.scene) s.destroy();
     }
     this.torchSprites = [];
     for (const obj of this.decorObjects) {
-      obj.destroy();
+      if (obj && obj.scene) obj.destroy();
     }
     this.decorObjects = [];
-    this.obstacles.clear(true, true);
-    this.groundLayer.destroy();
-    this.tilemap.destroy();
+    if (this.obstacles && (this.obstacles as unknown as { children?: unknown }).children) {
+      this.obstacles.clear(true, true);
+    }
+    if (this.groundLayer && this.groundLayer.scene) {
+      this.groundLayer.destroy();
+    }
+    if (this.tilemap) {
+      try {
+        this.tilemap.destroy();
+      } catch {
+        // Already destroyed during scene shutdown
+      }
+    }
     this.waterTiles = [];
     this.torchLights = [];
   }

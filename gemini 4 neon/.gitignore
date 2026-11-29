@@ -3,6 +3,7 @@ dist/
 release/
 ios/App/build/
 ios/DerivedData/
+ios/OPG/www/
 android/.gradle/
 android/app/build/
 android/local.properties

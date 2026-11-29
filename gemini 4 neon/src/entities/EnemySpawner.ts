@@ -53,6 +53,10 @@ export class EnemySpawner {
     playerY: number,
     cameraView?: Phaser.Geom.Rectangle
   ): void {
+    if (elapsedSec < 2.5) {
+      return;
+    }
+
     const dtSec = dtMs / 1000;
     const pacing = this.getPacing(elapsedSec);
     const activeCount = this.enemyGroup.countActive(true);
