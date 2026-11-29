@@ -25,3 +25,12 @@ dist-ssr
 shots/
 dist-electron/
 release/
+
+# platform builds
+ios/build/
+ios/App/build/
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+electron-smoke.png

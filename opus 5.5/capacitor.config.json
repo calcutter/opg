@@ -1,0 +1,24 @@
+{
+  "appId": "com.opg.opus55",
+  "appName": "OPG",
+  "webDir": "dist",
+  "backgroundColor": "#05060a",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "allowsLinkPreview": false,
+    "backgroundColor": "#05060a",
+    "preferredContentMode": "mobile"
+  },
+  "android": {
+    "backgroundColor": "#05060a",
+    "allowMixedContent": false,
+    "captureInput": false
+  },
+  "plugins": {
+    "SystemBars": {
+      "hidden": true,
+      "style": "DARK"
+    }
+  }
+}
