@@ -156,7 +156,7 @@ export class Game extends Phaser.Scene {
     enableFlashlight(silent) {
         if (this.hasFlashlight) return;
         this.hasFlashlight = true;
-        this.coneLight = this.lighting.addLight({ type: 'cone', radius: FLASHLIGHT.length, color: 0xfff2dc, intensity: 0.95, follow: this.player.sprite, angle: this.player.aim });
+        this.coneLight = this.lighting.addLight({ type: 'cone', radius: FLASHLIGHT.length, color: 0xfff6e6, intensity: 1.6, follow: this.player.sprite, angle: this.player.aim });
         this.game.events.emit(EVT.FLASHLIGHT, true);
         if (!silent) this.lighting.flash(this.player.x, this.player.y, 260, 0xe0f0ff, 120);
     }

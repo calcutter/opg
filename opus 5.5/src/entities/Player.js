@@ -69,6 +69,12 @@ export class Player {
         const spr = this.sprite;
         if (this.dead) { this.sprite.body.setVelocity(0, 0); this._syncAttachments(time); return; }
 
+        // Slow regeneration after a few seconds without taking damage (1 HP/s, HUD updated per whole point)
+        if (this.hp < this.maxHp && time - (this.lastHurtAt || 0) > PLAYER.regenDelayMs) {
+            this.regenAcc = (this.regenAcc || 0) + PLAYER.regenPerSec * dt;
+            if (this.regenAcc >= 1) { const n = Math.floor(this.regenAcc); this.regenAcc -= n; this.heal(n); }
+        }
+
         // Movement (frame-rate independent exponential smoothing)
         const tx = input.moveX * PLAYER.speed * this.speedMul, ty = input.moveY * PLAYER.speed * this.speedMul;
         const moving = (input.moveX !== 0 || input.moveY !== 0);
@@ -146,6 +152,7 @@ export class Player {
     hurt(amount, fromX, fromY, time) {
         if (this.dead || this.god || time < this.invulnUntil) return false;
         this.hp = Math.max(0, this.hp - amount);
+        this.lastHurtAt = time; this.regenAcc = 0;
         this.invulnUntil = time + PLAYER.iframesMs;
         this.flashUntil = time + 70;
         const dx = this.x - fromX, dy = this.y - fromY;

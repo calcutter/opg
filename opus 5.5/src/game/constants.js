@@ -44,10 +44,12 @@ export const TILE = {
 
 export const PLAYER = {
     maxHp: 100,
-    speed: 240,
+    speed: 255,
     radius: 14,
     iframesMs: 500,
-    lightRadius: 170
+    lightRadius: 170,
+    regenDelayMs: 5000,
+    regenPerSec: 1
 };
 
 export const WEAPONS = {
@@ -69,14 +71,14 @@ export const WEAPONS = {
 export const WEAPON_ORDER = ['shovel', 'handgun', 'shotgun'];
 
 export const ENEMIES = {
-    zombie: { hp: 60, speed: 70, speedLate: 95, damage: 12, radius: 16, scale: 1, emergeMs: 900, score: 1 },
-    skeleton: { hp: 30, speed: 115, speedLate: 140, damage: 8, radius: 14, scale: 1, emergeMs: 800, fromSec: 60, score: 1 },
-    brute: { hp: 260, speed: 55, speedLate: 70, damage: 25, radius: 26, scale: 1.0, emergeMs: 1300, fromSec: 150, score: 5 }
+    zombie: { hp: 60, speed: 70, speedLate: 95, damage: 10, radius: 16, scale: 1, emergeMs: 900, score: 1 },
+    skeleton: { hp: 30, speed: 115, speedLate: 140, damage: 7, radius: 14, scale: 1, emergeMs: 800, fromSec: 60, score: 1 },
+    brute: { hp: 260, speed: 55, speedLate: 70, damage: 20, radius: 26, scale: 1.0, emergeMs: 1300, fromSec: 150, score: 5 }
 };
 
 export const CRATE = { hp: 30, count: 45 };
 export const PICKUP_HEALTH = 30;
-export const FLASHLIGHT = { angleDeg: 60, length: 560 };
+export const FLASHLIGHT = { angleDeg: 58, length: 680 };
 
 export const TORCH = { radius: 240, color: 0xff8a30 };
 

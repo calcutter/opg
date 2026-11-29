@@ -4,7 +4,7 @@ import { CRATE, DEPTH, ySortDepth, EVT, PICKUP_HEALTH, COLORS, PLAYER } from '..
 import { sfx } from './support.js';
 
 const PICKUP_R = 26;
-const ENEMY_DROP_CHANCE = 0.035;
+const ENEMY_DROP_CHANCE = 0.05;
 const ENEMY_DROP_LIFE = 16000;
 const MAGNET_R = 120;
 const GLOW = {

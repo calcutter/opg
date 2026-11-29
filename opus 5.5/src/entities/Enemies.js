@@ -8,7 +8,7 @@ const RISING = 1, CHASE = 2, DEAD = 3, CRUMBLE = 4;
 const POOL_MAX = 230;
 const CELL = 64;
 const GCOLS = Math.ceil(WORLD_W / CELL), GROWS = Math.ceil(WORLD_H / CELL);
-const CONTACT_CD = 600;
+const CONTACT_CD = 700;
 const MASS = { zombie: 1, skeleton: 0.8, brute: 3.2 };
 const EYE_TINT = { zombie: 0xffffff, skeleton: 0x99d8ff, brute: 0xffffff };
 const ANIM_STEP = { zombie: 26, skeleton: 20, brute: 30 };
@@ -265,8 +265,8 @@ export class Enemies {
         }
         this.spawnT -= dtSec;
         if (this.spawnT > 0) return;
-        this.spawnT = Phaser.Math.Linear(1.5, 0.3, Math.pow(t01, 0.85)) * (0.8 + Math.random() * 0.4);
-        const cap = Math.round(Phaser.Math.Linear(30, 150, t01));
+        this.spawnT = Phaser.Math.Linear(1.5, 0.36, Math.pow(t01, 0.85)) * (0.8 + Math.random() * 0.4);
+        const cap = Math.round(Phaser.Math.Linear(30, 130, t01));
         const batch = 1 + Math.floor(2.5 * t01 + Math.random() * 0.7);
         for (let i = 0; i < batch && this.active.length < cap; i++) {
             const pt = this._spawnPoint(520, 900, true);

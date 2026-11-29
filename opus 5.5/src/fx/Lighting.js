@@ -317,7 +317,10 @@ export class Lighting {
             if (L.type === 'cone') {
                 const len = r * k;
                 const halfTan = Math.tan((L.spread * 0.5) * Math.PI / 180);
-                this._stamp(this.beamKey, sx, sy, len / BEAM_W, (len * halfTan) / (BEAM_H / 2), L.angle, 0, 0.5, L.color, inten);
+                const bsx = len / BEAM_W, bsy = (len * halfTan) / (BEAM_H / 2);
+                this._stamp(this.beamKey, sx, sy, bsx, bsy, L.angle, 0, 0.5, L.color, Math.min(1, inten));
+                // intensity > 1: a second additive pass so the beam really cuts through the dark
+                if (inten > 1.01) this._stamp(this.beamKey, sx, sy, bsx, bsy, L.angle, 0, 0.5, L.color, Math.min(1, inten - 1));
                 // lens hotspot just in front of the torch head
                 const hs = r * 0.16 * k;
                 const hx = sx + Math.cos(L.angle) * hs * 0.45, hy = sy + Math.sin(L.angle) * hs * 0.45;
