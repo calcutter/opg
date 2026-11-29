@@ -1,0 +1,94 @@
+{
+  "appId": "com.opg.game",
+  "productName": "OPG",
+  "copyright": "OPG",
+  "directories": {
+    "output": "release",
+    "buildResources": "platforms/electron/build"
+  },
+  "files": [
+    "dist/**",
+    "platforms/electron/**",
+    "package.json",
+    "!platforms/electron/build/*.ico",
+    "!**/*.map",
+    "!node_modules/phaser/**",
+    "!node_modules/eventemitter3/**"
+  ],
+  "extraMetadata": {
+    "main": "platforms/electron/main.cjs"
+  },
+  "asar": true,
+  "compression": "normal",
+  "electronLanguages": ["en-US"],
+  "mac": {
+    "category": "public.app-category.action-games",
+    "icon": "platforms/electron/build/icon.png",
+    "target": [
+      { "target": "dmg", "arch": ["arm64", "x64"] },
+      { "target": "zip", "arch": ["arm64", "x64"] }
+    ],
+    "darkModeSupport": true,
+    "hardenedRuntime": true,
+    "gatekeeperAssess": false,
+    "identity": null,
+    "extendInfo": {
+      "NSHighResolutionCapable": true,
+      "LSApplicationCategoryType": "public.app-category.action-games"
+    }
+  },
+  "dmg": {
+    "backgroundColor": "#05070d",
+    "title": "OPG",
+    "contents": [
+      { "x": 140, "y": 180, "type": "file" },
+      { "x": 400, "y": 180, "type": "link", "path": "/Applications" }
+    ]
+  },
+  "win": {
+    "icon": "platforms/electron/build/icon.ico",
+    "target": [
+      { "target": "nsis", "arch": ["x64"] },
+      { "target": "portable", "arch": ["x64"] }
+    ]
+  },
+  "nsis": {
+    "oneClick": false,
+    "perMachine": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "OPG"
+  },
+  "portable": {
+    "artifactName": "OPG-${version}-portable.exe"
+  },
+  "linux": {
+    "icon": "platforms/electron/build/icon.png",
+    "category": "Game",
+    "synopsis": "Top-down night-survival horde shooter",
+    "description": "OPG - you are alone in a mountain village when the dead climb out of the ground. Survive five minutes until dawn.",
+    "desktop": {
+      "entry": {
+        "Name": "OPG",
+        "Categories": "Game;ActionGame;"
+      }
+    },
+    "target": [
+      { "target": "AppImage", "arch": ["x64"] },
+      { "target": "deb", "arch": ["x64"] }
+    ]
+  },
+  "deb": {
+    "depends": [
+      "libgtk-3-0",
+      "libnotify4",
+      "libnss3",
+      "libxss1",
+      "libxtst6",
+      "xdg-utils",
+      "libatspi2.0-0",
+      "libsecret-1-0"
+    ]
+  }
+}

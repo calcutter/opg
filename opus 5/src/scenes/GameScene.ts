@@ -68,7 +68,12 @@ export class GameScene extends Phaser.Scene {
     this.lowHealthLoop = false;
     this.stats = { kills: 0, survived: 0, score: 0, cratesBroken: 0, shotsFired: 0, won: false };
 
-    this.seed = (data?.seed ?? (Math.random() * 0xffffffff)) >>> 0;
+    const urlSeed = Number(new URLSearchParams(location.search).get('seed'));
+    this.seed = (
+      data?.seed
+      ?? (Number.isFinite(urlSeed) && urlSeed !== 0 ? urlSeed : null)
+      ?? (Math.random() * 0xffffffff)
+    ) >>> 0;
     this.rng = new Rng(this.seed);
     this.map = generateMap(this.seed);
 
@@ -117,7 +122,10 @@ export class GameScene extends Phaser.Scene {
     this.wireEvents();
 
     cam.fadeIn(900, 0, 0, 0);
-    this.events.emit(EV.HUD_MESSAGE, 'SURVIVE UNTIL DAWN', 3200);
+    // HudScene is launched above but its listeners are not bound until its own
+    // create() runs, so defer the opening line by a tick or it is dropped.
+    this.time.delayedCall(0, () =>
+      this.events.emit(EV.HUD_MESSAGE, 'SURVIVE UNTIL DAWN', 3200));
 
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdownRun, this);
   }
@@ -277,16 +285,22 @@ export class GameScene extends Phaser.Scene {
 
   private shutdownRun(): void {
     this.input.setDefaultCursor('default');
-    this.controls?.destroy();
-    this.enemies?.destroy();
-    this.pickups?.destroy();
-    this.weapons?.destroy();
-    this.projectiles?.destroy();
-    this.world?.destroy();
-    this.fog?.destroy();
-    this.lighting?.destroy();
-    this.grade?.destroy();
-    this.fx?.destroy();
-    audio().stopAllLoops();
+    // Teardown runs while Phaser is already dismantling the scene, so a system that
+    // trips over a half-destroyed object must not prevent the rest from cleaning up
+    // or stop the player reaching the results screen.
+    const safely = (label: string, fn?: () => void): void => {
+      try { fn?.(); } catch (err) { console.warn(`[OPG] ${label} teardown failed:`, err); }
+    };
+    safely('controls', () => this.controls?.destroy());
+    safely('enemies', () => this.enemies?.destroy());
+    safely('pickups', () => this.pickups?.destroy());
+    safely('weapons', () => this.weapons?.destroy());
+    safely('projectiles', () => this.projectiles?.destroy());
+    safely('world', () => this.world?.destroy());
+    safely('fog', () => this.fog?.destroy());
+    safely('lighting', () => this.lighting?.destroy());
+    safely('grade', () => this.grade?.destroy());
+    safely('fx', () => this.fx?.destroy());
+    safely('audio', () => audio().stopAllLoops());
   }
 }

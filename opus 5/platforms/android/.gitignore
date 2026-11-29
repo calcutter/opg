@@ -1,0 +1,5 @@
+# The wrapper JAR and scripts are produced by `gradle wrapper` (see docs/BUILDING.md).
+gradlew
+gradlew.bat
+gradle/wrapper/gradle-wrapper.jar
+local.properties

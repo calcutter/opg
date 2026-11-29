@@ -51,6 +51,7 @@ const q = [];
 if (seed) q.push('seed=' + seed);
 if (has('touch')) q.push('touch=1');
 if (has('debug')) q.push('debug=1');
+for (const extra of all('q')) q.push(extra); // raw query params, e.g. --q t=265
 if (q.length) url += (url.includes('?') ? '&' : '?') + q.join('&');
 
 const browser = await puppeteer.launch({

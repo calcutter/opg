@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches index.html's background and the Electron/iOS shells. -->
+    <color name="opg_night">#FF05070D</color>
+    <color name="opg_amber">#FFFFB13B</color>
+</resources>

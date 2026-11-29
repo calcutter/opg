@@ -5,6 +5,16 @@ import type { GameScene } from '../scenes/GameScene';
 import type { Enemy } from '../entities/Enemy';
 
 /**
+ * Phaser destroys a scene's Groups as part of its own shutdown, and the order of that
+ * versus the SHUTDOWN event is not guaranteed. Clearing an already-destroyed Group throws
+ * (`children` is undefined), which previously took the whole game down on the way to the
+ * results screen. Only clear a Group that is still intact.
+ */
+function clearGroup(g?: { children?: unknown; clear?: (a: boolean, b: boolean) => unknown } | null): void {
+  if (g && g.children && typeof g.clear === 'function') g.clear(true, true);
+}
+
+/**
  * Pooled bullets and shotgun pellets.
  *
  * OWNER: agent A4. Each projectile is an Image in a physics group with a lifetime; on
@@ -194,6 +204,6 @@ export class Projectiles {
     this.bySprite.clear();
     this.activeCount = 0;
     this.wired = false;
-    this.group?.clear(true, true);
+    clearGroup(this.group);
   }
 }

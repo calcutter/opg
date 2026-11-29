@@ -56,11 +56,13 @@ export function propBody(spec: PropSpec): { x: number; y: number; w: number; h: 
   const meta = propIndex.get(spec.key);
   if (!meta?.body) return null;
   const [ox, oy] = meta.origin as [number, number];
-  const [bx, by, bw, bh] = meta.body;
-  // body coords are px from the image top-left; convert to world using the origin
+  const [bcx, bcy, bw, bh] = meta.body;
+  // The manifest authors `body` as [centreX, centreY, w, h] in px from the image
+  // top-left. Convert the centre to world space via the origin, then return a
+  // top-left rect, which is what every caller expects.
   return {
-    x: spec.x - meta.w * ox + bx,
-    y: spec.y - meta.h * oy + by,
+    x: spec.x - meta.w * ox + bcx - bw / 2,
+    y: spec.y - meta.h * oy + bcy - bh / 2,
     w: bw,
     h: bh,
   };
