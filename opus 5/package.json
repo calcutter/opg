@@ -1,0 +1,33 @@
+{
+  "name": "opg",
+  "version": "1.0.0",
+  "description": "OPG - a top-down survival shooter. Survive the night.",
+  "private": true,
+  "type": "module",
+  "main": "platforms/electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "build:fast": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "assets": "python3 tools/gen_art.py && python3 tools/gen_audio.py",
+    "electron": "npm run build:fast && electron .",
+    "electron:dev": "electron .",
+    "dist:mac": "npm run build:fast && electron-builder --mac --config platforms/electron/builder.json",
+    "dist:win": "npm run build:fast && electron-builder --win --config platforms/electron/builder.json",
+    "dist:linux": "npm run build:fast && electron-builder --linux --config platforms/electron/builder.json",
+    "ios:sync": "npm run build:fast && node tools/sync-native.mjs ios",
+    "android:sync": "npm run build:fast && node tools/sync-native.mjs android"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "devDependencies": {
+    "electron": "45.5.0",
+    "electron-builder": "^25.1.8",
+    "puppeteer": "^25.19.0",
+    "typescript": "5.9.3",
+    "vite": "7.0.2"
+  }
+}

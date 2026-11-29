@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+platforms/ios/www/
+platforms/android/app/src/main/assets/www/
+platforms/ios/build/
+platforms/android/.gradle/
+platforms/android/build/
+platforms/android/app/build/
+release/

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>OPG — Survive the Night</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0a1020" />
+<meta name="description" content="OPG — a top-down night-survival horde shooter. Survive five minutes until dawn." />
+<style>
+  :root { color-scheme: dark; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden; background: #05070d;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent; touch-action: none; overscroll-behavior: none;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  #game { position: fixed; inset: 0; display: grid; place-items: center; }
+  #game canvas { display: block; image-rendering: pixelated; image-rendering: crisp-edges; }
+
+  #boot {
+    position: fixed; inset: 0; display: grid; place-items: center; gap: 18px;
+    background: #05070d; color: #8e9bb5; z-index: 50; transition: opacity .45s ease;
+    letter-spacing: .34em; font-size: 13px; text-transform: uppercase;
+  }
+  #boot.hidden { opacity: 0; pointer-events: none; }
+  #boot .inner { display: grid; place-items: center; gap: 20px; }
+  #boot .mark { font-size: 54px; letter-spacing: .22em; color: #dfe6f2; font-weight: 700; }
+  #boot .bar { width: 240px; height: 3px; background: #1e2433; overflow: hidden; }
+  #boot .bar i { display: block; height: 100%; width: 12%; background: #ffb13b; transition: width .25s ease; }
+
+  /* Portrait lock prompt — the game is landscape-only on phones. */
+  #rotate {
+    position: fixed; inset: 0; display: none; place-items: center; text-align: center;
+    background: #05070d; color: #dfe6f2; z-index: 100; padding: 32px;
+    letter-spacing: .2em; font-size: 14px; line-height: 2.1; text-transform: uppercase;
+  }
+  #rotate .glyph { font-size: 56px; display: block; margin-bottom: 18px; animation: tilt 2.2s ease-in-out infinite; }
+  @keyframes tilt { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-82deg); } }
+  @media (orientation: portrait) and (max-width: 950px) {
+    #rotate { display: grid; }
+    #game { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="boot"><div class="inner">
+    <div class="mark">OPG</div>
+    <div>Waking the dead</div>
+    <div class="bar"><i id="bootbar"></i></div>
+  </div></div>
+  <div id="rotate"><div>
+    <span class="glyph">▯</span>
+    Rotate your device<br />OPG is played in landscape
+  </div></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
