@@ -1,0 +1,24 @@
+{
+  "name": "opg",
+  "productName": "OPG",
+  "description": "OPG - survive the night in a haunted mountain village.",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "author": "calcutter",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --config vite/config.dev.mjs",
+    "build": "vite build --config vite/config.prod.mjs",
+    "preview": "vite preview --config vite/config.prod.mjs --port 8081",
+    "gen:audio": "node tools/gen-audio.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.1",
+    "terser": "^5.39.0",
+    "vite": "^6.3.1"
+  },
+  "dependencies": {
+    "phaser": "4.2.1"
+  }
+}
