@@ -251,7 +251,7 @@ export class Enemies {
         // Surges
         if (sec >= this.nextSurge) {
             this.nextSurge += SURGE_EVERY;
-            const n = 12 + Math.round(8 * t01) + Math.floor(Math.random() * 3);
+            const n = 10 + Math.round(8 * t01) + Math.floor(Math.random() * 3);
             this.scene.game.events.emit(EVT.BANNER, 'THEY RISE');
             sfx('sfx_wave', { volume: 0.9 });
             this.game.lighting.pulseDanger(600);
@@ -265,9 +265,9 @@ export class Enemies {
         }
         this.spawnT -= dtSec;
         if (this.spawnT > 0) return;
-        this.spawnT = Phaser.Math.Linear(1.6, 0.22, Math.pow(t01, 0.8)) * (0.8 + Math.random() * 0.4);
-        const cap = Math.round(Phaser.Math.Linear(40, 180, Math.min(1, t01 * 1.1)));
-        const batch = 1 + Math.floor(3 * t01 + Math.random() * 0.8);
+        this.spawnT = Phaser.Math.Linear(1.5, 0.3, Math.pow(t01, 0.85)) * (0.8 + Math.random() * 0.4);
+        const cap = Math.round(Phaser.Math.Linear(30, 150, t01));
+        const batch = 1 + Math.floor(2.5 * t01 + Math.random() * 0.7);
         for (let i = 0; i < batch && this.active.length < cap; i++) {
             const pt = this._spawnPoint(520, 900, true);
             if (pt) this.spawn(this._pickKind(sec, t01), pt.x, pt.y, time);
@@ -440,16 +440,16 @@ export class Enemies {
             b.setVelocity(e.vx + e.kx, e.vy + e.ky);
 
             // Separation from neighbours (positional, soft) — grid query, no allocation
-            const near = this.queryCircle(e.x, e.y, def.radius + 6, this.queryOut);
+            const near = this.queryCircle(e.x, e.y, def.radius * 1.1 + 30, this.queryOut);
             for (let j = 0; j < near.length; j++) {
                 const o = near[j];
                 if (o === e || o.pid < e.pid) continue; // each pair once
                 const sx = o.x - e.x, sy = o.y - e.y;
-                const md = def.radius + o.def.radius - 2;
+                const md = (def.radius + o.def.radius) * 1.1;
                 const d2 = sx * sx + sy * sy;
                 if (d2 >= md * md) continue;
                 const d = Math.sqrt(d2) || 0.01;
-                const push = (md - d) * 0.35;
+                const push = (md - d) * 0.45;
                 const nxn = d > 0.01 ? sx / d : Math.random() - 0.5, nyn = d > 0.01 ? sy / d : Math.random() - 0.5;
                 const me = MASS[e.kind] || 1, mo = MASS[o.kind] || 1, tot = me + mo;
                 e.x -= nxn * push * (mo / tot) * 2; e.y -= nyn * push * (mo / tot) * 2;
@@ -461,8 +461,7 @@ export class Enemies {
             if (dist < minD && !p.dead) {
                 const o = minD - dist;
                 const nx = dx / dist, ny = dy / dist;
-                e.x -= nx * o * 0.75; e.y -= ny * o * 0.75;
-                if (!g.ended) { p.sprite.x += nx * o * 0.25; p.sprite.y += ny * o * 0.25; }
+                e.x -= nx * o; e.y -= ny * o;
             }
             if (dist < minD + 6 && time >= e.contactReady && !g.ended) {
                 e.contactReady = time + CONTACT_CD;

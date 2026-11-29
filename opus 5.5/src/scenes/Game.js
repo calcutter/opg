@@ -4,6 +4,7 @@ import { randomSeed } from '../game/rng.js';
 import { AudioManager } from '../audio/AudioManager.js';
 import { optional, safe, construct, ensureTextures, FallbackWorld, sfx } from '../entities/support.js';
 import { Controls } from '../input/Controls.js';
+import { isTouch } from '../game/platform.js';
 import { Player } from '../entities/Player.js';
 import { Weapons } from '../entities/Weapons.js';
 import { Enemies } from '../entities/Enemies.js';
@@ -88,6 +89,9 @@ export class Game extends Phaser.Scene {
         this.camTarget.x = sp.x; this.camTarget.y = sp.y;
         cam.startFollow(this.camTarget, false, 0.12, 0.12);
         cam.setRoundPixels(true);
+        // Phones: EXPAND gives a very wide virtual view; zoom in a little so characters read at thumb distance.
+        this.baseZoom = isTouch ? Math.min(1.35, Math.max(1, this.scale.width / 1600)) : 1;
+        cam.setZoom(this.baseZoom);
         cam.centerOn(sp.x, sp.y);
         cam.fadeIn(600, 0, 0, 0);
 
@@ -234,7 +238,7 @@ export class Game extends Phaser.Scene {
             this.game.events.emit(EVT.BANNER, 'SUNRISE');
             wait = 3200;
         } else {
-            this.cameras.main.zoomTo(1.25, 1600, 'Sine.easeInOut');
+            this.cameras.main.zoomTo(1.25 * (this.baseZoom || 1), 1600, 'Sine.easeInOut');
             wait = 1900;
         }
         this.time.delayedCall(wait, () => {
