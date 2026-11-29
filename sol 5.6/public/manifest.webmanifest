@@ -1,0 +1,10 @@
+{
+  "name": "OPG",
+  "short_name": "OPG",
+  "description": "Survive the mountain village until sunrise.",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "start_url": "./",
+  "background_color": "#080b13",
+  "theme_color": "#080b13"
+}

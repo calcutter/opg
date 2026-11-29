@@ -1,0 +1,8 @@
+{
+  "appId": "games.opg.survivor",
+  "appName": "OPG",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" },
+  "ios": { "contentInset": "always", "preferredContentMode": "mobile" },
+  "android": { "allowMixedContent": false }
+}
