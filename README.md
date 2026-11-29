@@ -13,6 +13,7 @@ As time allows, the scorecards will get updated to more accurately reflect the e
 | Criteria | Gemini 4 Neon | Gemini Flash 3.8 | Opus 4.6 | Opus 5 | Sol 5.6 |
 |---|:-:|:-:|:-:|:-:|:-:|
 | **Gameplay gif** | [🎞️](gemini%204%20neon/opg.gif) | [🎞️](gemini%20flash%203.8/opg.gif) | [🎞️](opus%204.6/opg.gif) | [🎞️](opus%205/opg.gif) | [🎞️](sol%205.6/opg.gif) |
+| **Screenshot** | [🖼️](gemini%204%20neon/opg.png) | [🖼️](gemini%20flash%203.8/opg.png) | [🖼️](opus%204.6/opg.png) | [🖼️](opus%205/opg.png) | [🖼️](sol%205.6/opg.png) |
 | **Platforms** | | | | | |
 | Playable on web | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Playable on macOS | ✅ | ❌ | ❌ | ✅ | 🟡 |
