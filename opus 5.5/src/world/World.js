@@ -4,6 +4,7 @@ import { DEPTH, TILE, ySortDepth } from '../game/constants.js';
 import { makeRng } from '../game/rng.js';
 import { makeBuildingTexture } from '../gfx/textures.js';
 import { placeholderBuilding } from './placeholders.js';
+import { GroundBaker } from './GroundBaker.js';
 
 const FADE_ALPHA = 0.35;
 const FADE_SPEED = 6; // alpha units per second
@@ -71,15 +72,34 @@ export class World {
         const { cols: C, rows: R, tileSize: T, map } = this;
         const data = new Array(R);
         for (let y = 0; y < R; y++) data[y] = Array.from(map.ground.subarray(y * C, (y + 1) * C));
+        // Logical tilemap (kept for API compatibility / debugging). What is drawn is the baked ground below.
         this.tilemap = this.scene.make.tilemap({ data, tileWidth: T, tileHeight: T });
         const ts = this.tilemap.addTilesetImage('tiles', 'tiles', T, T, 0, 0);
-        this.groundLayer = this.tilemap.createLayer(0, ts, 0, 0).setDepth(DEPTH.GROUND);
+        this.groundLayer = this.tilemap.createLayer(0, ts, 0, 0).setDepth(DEPTH.GROUND).setVisible(false);
+
+        // Animated water lives in its own layer *under* the baked ground (which is transparent over the stream
+        // with soft, curvy banks). Water tiles extend one cell under the banks so the curves never show a gap.
+        const isW = (g) => g === TILE.WATER0 || g === TILE.WATER1;
+        const wdata = new Array(R);
+        let any = false;
+        for (let y = 0; y < R; y++) {
+            const row = (wdata[y] = new Array(C).fill(-1));
+            for (let x = 0; x < C; x++) {
+                let w = false;
+                for (let yy = Math.max(0, y - 1); yy <= Math.min(R - 1, y + 1) && !w; yy++)
+                    for (let xx = Math.max(0, x - 1); xx <= Math.min(C - 1, x + 1); xx++) if (isW(map.ground[yy * C + xx])) { w = true; break; }
+                if (w) { row[x] = TILE.WATER0; any = true; } // same frame everywhere: water tiles are seamless
+            }
+        }
         this._waterTiles = [];
-        for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) {
-            const g = map.ground[y * C + x];
-            if (g === TILE.WATER0 || g === TILE.WATER1) this._waterTiles.push(this.groundLayer.getTileAt(x, y));
+        if (any) {
+            this.waterMap = this.scene.make.tilemap({ data: wdata, tileWidth: T, tileHeight: T });
+            const wts = this.waterMap.addTilesetImage('tiles', 'tiles', T, T, 0, 0);
+            this.waterLayer = this.waterMap.createLayer(0, wts, 0, 0).setDepth(DEPTH.GROUND - 1);
+            for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) if (wdata[y][x] >= 0) this._waterTiles.push(this.waterLayer.getTileAt(x, y));
         }
         this._waterT = 0;
+        this.ground = new GroundBaker(this.scene, map, { depth: DEPTH.GROUND });
     }
 
     _body(x, y, w, h, kind, blocksShots = true) {
@@ -177,7 +197,10 @@ export class World {
                 .setDisplaySize(150 * sc, 110 * sc).setAlpha(t.kind === 'pine' ? 0.42 : 0.36).setDepth(DEPTH.SHADOW));
             add(s.add.image(t.x, t.y, 'tree_trunk').setScale(sc).setDepth(ySortDepth(t.y)));
             const cy = t.y - 30 * sc;
-            const can = add(s.add.image(t.x, cy, t.kind === 'pine' ? 'tree_pine' : 'tree_oak').setScale(sc)
+            const base = t.kind === 'pine' ? 'tree_pine' : 'tree_oak';
+            const alt = base + '2';
+            const tex = rng.chance(0.5) && s.textures.exists(alt) ? alt : base;
+            const can = add(s.add.image(t.x, cy, tex).setScale(sc).setAngle(rng.float(-8, 8))
                 .setDepth(DEPTH.CANOPY + t.y / 10).setFlipX(rng.chance(0.5)));
             const shade = 0xff - rng.int(0, 28);
             can.setTint((shade << 16) | (0xff << 8) | shade); // slight hue variety (multiplied)
@@ -354,6 +377,8 @@ export class World {
         for (const o of this._objs) o.destroy();
         this._objs.length = 0;
         if (this.obstacles) { this.obstacles.clear(true, true); this.obstacles.destroy(); }
+        if (this.ground) this.ground.destroy();
+        if (this.waterMap) this.waterMap.destroy();
         if (this.tilemap) this.tilemap.destroy();
         this._fadeItems = []; this._buckets.clear(); this._active = [];
         this.torches = [];

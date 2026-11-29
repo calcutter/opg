@@ -20,6 +20,9 @@ export function recordRun({ victory, time, kills }) {
         kills: Math.max(prev.kills, kills || 0),
         wins: prev.wins + (victory ? 1 : 0)
     };
-    try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) { /* ignore */ }
+    // Debug/cheat runs (?god, ?start, ?fast, ?give, ?scene=GameOver previews) never touch the saved record.
+    const q = new URLSearchParams(typeof location !== 'undefined' ? location.search : '');
+    const debugRun = ['god', 'start', 'fast', 'give', 'scene'].some((k) => q.has(k));
+    if (!debugRun) { try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) { /* ignore */ } }
     return { best, prev, newTime: (time || 0) > prev.time, newKills: (kills || 0) > prev.kills };
 }

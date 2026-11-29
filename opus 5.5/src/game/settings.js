@@ -19,7 +19,15 @@ export function saveSettings(s) {
 
 export function getSettings(game) {
     let s = game.registry.get(REG.SETTINGS);
-    if (!s) { s = loadSettings(); game.registry.set(REG.SETTINGS, s); }
+    if (!s) {
+        s = loadSettings(); game.registry.set(REG.SETTINGS, s);
+        // Keep the setting in sync when the window is toggled natively (macOS green button, F11, menu).
+        if (isElectron && window.opgNative.onFullscreenChange) {
+            window.opgNative.onFullscreenChange((on) => {
+                if (!!getSettings(game).fullscreen !== !!on) updateSettings(game, { fullscreen: !!on });
+            });
+        }
+    }
     return s;
 }
 

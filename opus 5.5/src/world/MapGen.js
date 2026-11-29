@@ -12,6 +12,7 @@ const K_GRASS = 0, K_CLIFF = 1, K_WATER = 2, K_SAND = 3, K_PLAZA = 4, K_PATH = 5
 const O_NONE = 0, O_TREE = 1, O_BOULDER = 2, O_ROCK = 3, O_FENCE = 4, O_GRAVE = 5, O_WELL = 6, O_TORCH = 7,
     O_SHRUB = 8;
 
+const DARK_T = 1.8; // forest-floor threshold on distance-weighted canopy density
 const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
 const tc = (i) => (i + 0.5) * T; // tile centre in px
 
@@ -534,7 +535,7 @@ export function generateMap(seed) {
         const i = y * C + x, k = kind[i], r = rng.next();
         let t;
         switch (k) {
-            case K_CLIFF: t = r < 0.5 ? TILE.CLIFF0 : TILE.CLIFF1; break;
+            case K_CLIFF: t = r < 0.06 ? TILE.CLIFF1 : TILE.CLIFF0; break; // snowy variant used sparingly
             case K_WATER: case K_BRIDGE:
                 t = ((x + y) & 1) ? TILE.WATER0 : TILE.WATER1;
                 if (k === K_BRIDGE && (x < streamL[y] || x > streamR[y])) t = TILE.SAND0;
@@ -623,15 +624,20 @@ export function generateMap(seed) {
 
     // forest floor: darker grass where trees stand close together (dithered edges)
     {
-        const treeCnt = new Uint8Array(N);
+        // round (distance-weighted) canopy density instead of a box count -> organic, non-rectangular patches
+        const dens = new Float32Array(N);
         for (const t of trees) {
-            const x = t.cell % C, y = (t.cell / C) | 0;
-            for (let yy = y - 2; yy <= y + 2; yy++) for (let xx = x - 2; xx <= x + 2; xx++) if (inMap(xx, yy)) treeCnt[yy * C + xx]++;
+            const fx = t.x / T - 0.5, fy = t.y / T - 0.5, x = t.cell % C, y = (t.cell / C) | 0;
+            for (let yy = y - 3; yy <= y + 3; yy++) for (let xx = x - 3; xx <= x + 3; xx++) {
+                if (!inMap(xx, yy)) continue;
+                const d = Math.hypot(xx - fx, yy - fy);
+                if (d < 3.3) dens[yy * C + xx] += 1 - d / 3.3;
+            }
         }
         for (let i = 0; i < N; i++) {
             if (kind[i] !== K_GRASS) continue;
-            const v = treeCnt[i] + nGround[i] * 2 + rng.float(-0.8, 0.8);
-            if (v > 3.6) ground[i] = rng.chance(0.5) ? TILE.GRASS_DARK0 : TILE.GRASS_DARK1;
+            const v = dens[i] + nGround[i] * 1.1 + rng.float(-0.15, 0.15);
+            if (v > DARK_T) ground[i] = rng.chance(0.5) ? TILE.GRASS_DARK0 : TILE.GRASS_DARK1;
         }
     }
 

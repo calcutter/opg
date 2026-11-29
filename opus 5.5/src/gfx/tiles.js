@@ -321,3 +321,75 @@ export function buildTiles() {
     }
     return c;
 }
+
+// Large seamless (periodic) rugged mountain-rock texture used by world/GroundBaker.js for the cliff border,
+// so the rock does not visibly repeat every 48 px. Wrapped Voronoi rock chunks, each shaded as a faceted
+// pyramid lit from the top-left, separated by dark crevices, with moss in low cracks and rare snow.
+export function buildCliffRock(size = 384) {
+    const [c, ctx] = makeCanvas(size, size);
+    const r = makeRng(5150);
+    const G = 9, cell = size / G;
+    const pts = [];
+    for (let gy = 0; gy < G; gy++) for (let gx = 0; gx < G; gx++) {
+        const n = r.chance(0.3) ? 2 : 1;
+        for (let k = 0; k < n; k++) {
+            pts.push({
+                x: (gx + r.float(0.1, 0.9)) * cell, y: (gy + r.float(0.1, 0.9)) * cell,
+                h: r.next(), tone: r.float(-0.09, 0.09), rot: r.float(0, Math.PI * 2), facets: r.int(3, 5),
+                snow: r.chance(0.07), squash: r.float(0.75, 1.3), tilt: r.float(0.6, 1.2)
+            });
+        }
+    }
+    const grid = Array.from({ length: G * G }, () => []);
+    pts.forEach((p, i) => grid[Math.floor(p.y / cell) * G + Math.floor(p.x / cell)].push(i));
+    const fine = makePeriodicFbm(5151, 8, 3, 0.55);
+    const big = makePeriodicFbm(5152, 3, 2, 0.5);
+    const img = ctx.createImageData(size, size), d = img.data;
+    const rock = hex2rgb('#74706a'), hi = hex2rgb('#b4aea2'), lo = hex2rgb('#2e2b28'), moss = hex2rgb('#4e6436');
+    const LX = -Math.SQRT1_2, LY = -Math.SQRT1_2; // light comes from the top-left
+    for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+        const gx = Math.floor(x / cell), gy = Math.floor(y / cell);
+        let d1 = 1e9, d2 = 1e9, best = -1, bdx = 0, bdy = 0;
+        for (let oy = -1; oy <= 1; oy++) for (let ox = -1; ox <= 1; ox++) {
+            const list = grid[((gy + oy + G) % G) * G + ((gx + ox + G) % G)];
+            for (let k = 0; k < list.length; k++) {
+                const p = pts[list[k]];
+                let dx = x + 0.5 - p.x, dy = y + 0.5 - p.y;
+                if (dx > size / 2) dx -= size; else if (dx < -size / 2) dx += size;
+                if (dy > size / 2) dy -= size; else if (dy < -size / 2) dy += size;
+                const dd = Math.sqrt(dx * dx * p.squash + dy * dy / p.squash);
+                if (dd < d1) { d2 = d1; d1 = dd; best = list[k]; bdx = dx; bdy = dy; } else if (dd < d2) d2 = dd;
+            }
+        }
+        const p = pts[best];
+        const u = x / size, v = y / size;
+        const nf = fine(u, v) - 0.5, nb = big(u, v) - 0.5;
+        const edge = d2 - d1;
+        // pyramid facet: quantise the direction from the chunk's peak into a few sectors; each sector is a plane
+        const ang = Math.atan2(bdy, bdx) - p.rot;
+        const sec = Math.floor(((ang / (Math.PI * 2)) % 1 + 1) % 1 * p.facets);
+        const sa = p.rot + (sec + 0.5) / p.facets * Math.PI * 2;
+        const dist = Math.min(1, Math.hypot(bdx, bdy) / (cell * 0.35));
+        let l = (Math.cos(sa) * LX + Math.sin(sa) * LY) * p.tilt * (0.35 + 0.65 * dist) + nf * 0.5;
+        l = Math.max(-1, Math.min(1, l));
+        let R, Gc, B;
+        if (l >= 0) { R = rock[0] + (hi[0] - rock[0]) * l; Gc = rock[1] + (hi[1] - rock[1]) * l; B = rock[2] + (hi[2] - rock[2]) * l; }
+        else { R = rock[0] + (lo[0] - rock[0]) * -l * 0.8; Gc = rock[1] + (lo[1] - rock[1]) * -l * 0.8; B = rock[2] + (lo[2] - rock[2]) * -l * 0.8; }
+        const k = 1 + p.tone + nb * 0.22 + (p.h - 0.5) * 0.2;
+        R *= k; Gc *= k; B *= k;
+        // crevices between chunks
+        if (edge < 3) { const kk = 0.28 + edge * 0.1; R *= kk; Gc *= kk; B *= kk; }
+        // moss in low crevices
+        if (p.h < 0.5 && edge < 8) { const m = (1 - edge / 8) * (0.5 - p.h) * 1.4; R += (moss[0] - R) * m; Gc += (moss[1] - Gc) * m; B += (moss[2] - B) * m; }
+        // rare snow on the lit facets of a few high chunks
+        if (p.snow && l > 0.15 && edge > 3) {
+            const a = Math.min(1, (l - 0.15) * 3 + nf) * 0.85;
+            if (a > 0) { R += (226 - R) * a; Gc += (232 - Gc) * a; B += (240 - B) * a; }
+        }
+        const o = (y * size + x) * 4;
+        d[o] = R; d[o + 1] = Gc; d[o + 2] = B; d[o + 3] = 255;
+    }
+    ctx.putImageData(img, 0, 0);
+    grain(ctx, 0, 0, size, size, makeRng(5153), 10);
+    return c;
+}
