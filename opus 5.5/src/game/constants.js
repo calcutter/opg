@@ -78,7 +78,7 @@ export const CRATE = { hp: 30, count: 45 };
 export const PICKUP_HEALTH = 30;
 export const FLASHLIGHT = { angleDeg: 60, length: 560 };
 
-export const TORCH = { radius: 240, color: 0xff9a40 };
+export const TORCH = { radius: 240, color: 0xff8a30 };
 
 // Global game events (emitted on scene.game.events)
 export const EVT = {
