@@ -34,6 +34,20 @@ function createWindow() {
   win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
   win.once('ready-to-show', () => win.show());
 
+  // Dev/CI aid: OPG_SCREENSHOT=/path/out.png captures the window after OPG_SCREENSHOT_DELAY ms and quits.
+  if (process.env.OPG_SCREENSHOT) {
+    win.webContents.once('did-finish-load', () => {
+      setTimeout(async () => {
+        try {
+          const img = await win.webContents.capturePage();
+          require('fs').writeFileSync(process.env.OPG_SCREENSHOT, img.toPNG());
+          console.log('screenshot written', process.env.OPG_SCREENSHOT);
+        } catch (e) { console.error('screenshot failed', e); }
+        app.quit();
+      }, Number(process.env.OPG_SCREENSHOT_DELAY || 8000));
+    });
+  }
+
   // Keep navigation inside the app; open external links in the system browser.
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (/^https?:/i.test(url)) shell.openExternal(url);

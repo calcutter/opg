@@ -192,8 +192,8 @@ export const PLAYER = {
 
 export const WEAPONS = {
   shovel:  { name: 'Shovel',  cooldownMs: 400, damage: 45, range: 78, arcDeg: 120, knockback: 260 },
-  handgun: { name: 'Handgun', cooldownMs: 170, damage: 14, speed: 950, spreadDeg: 3, range: 900, ammoPerPickup: 48, knockback: 60 },
-  shotgun: { name: 'Shotgun', cooldownMs: 850, damage: 16, pellets: 8, speed: 820, spreadDeg: 28, range: 330, ammoPerPickup: 14, knockback: 220 },
+  handgun: { name: 'Handgun', cooldownMs: 160, damage: 16, speed: 950, spreadDeg: 3, range: 900, ammoPerPickup: 60, knockback: 60 },
+  shotgun: { name: 'Shotgun', cooldownMs: 850, damage: 16, pellets: 8, speed: 820, spreadDeg: 28, range: 330, ammoPerPickup: 16, knockback: 220 },
 };
 
 export const ENEMIES = {
@@ -216,8 +216,8 @@ export const SPAWN = {
 export const CRATES = {
   count: 44,
   hp: 30,
-  respawnMs: 25000,
-  drops: { ammo: 0.30, health: 0.20, handgun: 0.14, shotgun: 0.12, nothing: 0.24 }, // flashlight is guaranteed in one of the first 6 broken crates
+  respawnMs: 18000,
+  drops: { ammo: 0.36, health: 0.20, handgun: 0.14, shotgun: 0.14, nothing: 0.16 }, // flashlight is guaranteed in one of the first 6 broken crates
 };
 
 export const TORCHES = { count: 34, radius: 230, color: 0xffa040 };

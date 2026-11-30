@@ -45,7 +45,9 @@ export default class WeaponSystem {
     if (!world || this.worldWired) return;
     const scene = this.scene;
     if (world.solids) scene.physics.add.overlap(this.bullets, world.solids, this.onBulletSolid, this.processBullet, this);
-    if (world.layer) scene.physics.add.overlap(this.bullets, world.layer, this.onBulletSolid, this.processBullet, this);
+    // NOTE: Arcade `overlap` against a TilemapLayer ignores the collision filter (every tile
+    // "overlaps"), so bullets check solid tiles themselves in Bullet.update via bullets.solidLayer.
+    if (world.layer) this.bullets.solidLayer = world.layer;
     this.worldWired = !!(world.solids || world.layer);
   }
 

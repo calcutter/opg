@@ -25,7 +25,7 @@ const config = {
   antialias: true,
   scale: {
     mode: Phaser.Scale.FIT,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
+    autoCenter: Phaser.Scale.NO_CENTER,   // #game flex-centers the canvas; Phaser's margins go stale in WKWebView
     width: GAME_W,
     height: GAME_H,
   },
@@ -43,6 +43,15 @@ const config = {
 const game = new Phaser.Game(config);
 window.__opg = game;
 
+// Mobile WebViews (WKWebView, Android) can report a stale viewport at first layout and
+// after orientation changes without a window resize event. Refresh the scale manager
+// a few times after boot and on every viewport signal we can get.
+const refreshScale = () => { if (game.scale) game.scale.refresh(); };
+[100, 400, 1000, 2000].forEach((ms) => setTimeout(refreshScale, ms));
+window.addEventListener('orientationchange', () => { setTimeout(refreshScale, 50); setTimeout(refreshScale, 400); });
+if (window.visualViewport) window.visualViewport.addEventListener('resize', refreshScale);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(refreshScale, 50); });
+
 // Dev scenes: src/dev/*.js (each default-exports a Phaser.Scene subclass). Loaded lazily, never bundled unless used.
 const devModules = import.meta.glob('./dev/*.js');
 export async function loadDevScene(name) {
@@ -57,3 +66,4 @@ export async function loadDevScene(name) {
 }
 
 export default game;
+

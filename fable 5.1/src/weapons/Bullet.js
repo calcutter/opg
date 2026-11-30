@@ -48,6 +48,11 @@ export default class Bullet extends Phaser.Physics.Arcade.Image {
     const dx = this.x - this.sx, dy = this.y - this.sy;
     this.travelled = Math.sqrt(dx * dx + dy * dy);
     if (this.travelled >= this.range) { this.kill(); return; }
+    const layer = this.scene.bullets && this.scene.bullets.solidLayer;
+    if (layer) {
+      const t = layer.getTileAtWorldXY(this.x, this.y, true);
+      if (t && t.collides) { this.scene.fx?.sparks(this.x, this.y, this.rotation); this.kill(); return; }
+    }
     if (this.pellet) {
       // pellets fade out over the last stretch rather than vanishing
       const f = this.travelled / this.range;
