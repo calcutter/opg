@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>OPG</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#070a14" />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #070a14; overflow: hidden; }
+    body { position: fixed; inset: 0; touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    #game { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    #game canvas { display: block; }
+    #rotate { display: none; position: fixed; inset: 0; background: #070a14; color: #e8e2d0; font: 24px/1.4 Georgia, serif; text-align: center; align-items: center; justify-content: center; z-index: 10; }
+    @media (orientation: portrait) and (max-width: 900px) { #rotate { display: flex; } }
+  </style>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="rotate">Rotate your device to landscape</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

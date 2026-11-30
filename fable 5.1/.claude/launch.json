@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "opg-fable",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["vite", "--port", "5181", "--host"],
+      "port": 5181,
+      "url": "http://localhost:5181"
+    }
+  ]
+}
