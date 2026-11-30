@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#070A14</color>
+    <color name="colorPrimaryDark">#070A14</color>
+    <color name="colorAccent">#FFB030</color>
+    <color name="opgBackground">#070A14</color>
+</resources>

@@ -1,0 +1,29 @@
+{
+  "appId": "com.opg.fable51",
+  "appName": "OPG",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "backgroundColor": "#070a14",
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#070a14",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false,
+    "preferredContentMode": "mobile"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#070a14",
+    "webContentsDebuggingEnabled": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "launchShowDuration": 0,
+      "backgroundColor": "#070a14"
+    }
+  }
+}

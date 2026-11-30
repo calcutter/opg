@@ -191,25 +191,26 @@ export const PLAYER = {
 };
 
 export const WEAPONS = {
-  shovel:  { name: 'Shovel',  cooldownMs: 420, damage: 40, range: 78, arcDeg: 120, knockback: 260 },
+  shovel:  { name: 'Shovel',  cooldownMs: 400, damage: 45, range: 78, arcDeg: 120, knockback: 260 },
   handgun: { name: 'Handgun', cooldownMs: 170, damage: 14, speed: 950, spreadDeg: 3, range: 900, ammoPerPickup: 48, knockback: 60 },
   shotgun: { name: 'Shotgun', cooldownMs: 850, damage: 16, pellets: 8, speed: 820, spreadDeg: 28, range: 330, ammoPerPickup: 14, knockback: 220 },
 };
 
 export const ENEMIES = {
-  zombie:   { hp: 60,  speed: 72,  damage: 12, radius: 20, attackMs: 900, xp: 1 },
-  skeleton: { hp: 35,  speed: 125, damage: 8,  radius: 18, attackMs: 700, xp: 1 },
-  brute:    { hp: 220, speed: 55,  damage: 25, radius: 30, attackMs: 1300, xp: 3 },
+  zombie:   { hp: 60,  speed: 72,  damage: 9,  radius: 20, attackMs: 900, xp: 1 },
+  skeleton: { hp: 35,  speed: 125, damage: 6,  radius: 18, attackMs: 700, xp: 1 },
+  brute:    { hp: 220, speed: 55,  damage: 20, radius: 30, attackMs: 1300, xp: 3 },
 };
 
 export const SPAWN = {
   riseMs: 1400,          // time to emerge from the ground
   minDist: 420,          // from player
   maxDist: 820,
-  startCap: 8,           // concurrent enemies at t=0
-  endCap: 70,            // concurrent enemies at t=NIGHT_MS
-  startIntervalMs: 2200,
-  endIntervalMs: 420,
+  startCap: 3,           // concurrent enemies at t=0
+  endCap: 48,            // concurrent enemies at t=NIGHT_MS
+  startIntervalMs: 3200,
+  graceMs: 5000,         // no spawns during the first seconds
+  endIntervalMs: 650,
 };
 
 export const CRATES = {

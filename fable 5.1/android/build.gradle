@@ -1,0 +1,41 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.13.0'
+        classpath 'com.google.gms:google-services:4.4.4'
+
+        // NOTE: Do not place your application dependencies here; they belong
+        // in the individual module build.gradle files
+    }
+}
+
+apply from: "variables.gradle"
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    // OPG: the installed SDK platform is "android-37.0" (minor-versioned). AGP addresses those
+    // through compileSdkMinor, so apply it to every Android module (app + Capacitor libraries).
+    // Keep this to identifiers Gradle scripts already use (project/rootProject/plugins): a bare
+    // unknown identifier makes Groovy 3 decompile the classpath with ASM, which fails on the
+    // JDK 25 class files in Android Studio's bundled JBR ("Unsupported class file major version 69").
+    project.afterEvaluate {
+        if (project.plugins.hasPlugin('com.android.application') || project.plugins.hasPlugin('com.android.library')) {
+            project.extensions.getByName('android').compileSdkMinor = rootProject.ext.compileSdkMinorVersion
+            // build-tools 35.0.0 in this SDK is corrupt; 36.0.0 is installed and complete.
+            project.extensions.getByName('android').buildToolsVersion = rootProject.ext.buildToolsVersion
+        }
+    }
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

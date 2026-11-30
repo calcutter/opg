@@ -19,3 +19,13 @@ android/local.properties
 android/.idea/
 *.log
 .DS_Store
+# platform build output (platform shells)
+build/icon.iconset/
+ios/App/App/public/
+ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/
+ios/App/App.xcodeproj/project.xcworkspace/xcuserdata/
+android/app/release/
+android/captures/
+*.apk
+*.aab
+*.ipa
