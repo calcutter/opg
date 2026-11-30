@@ -31,17 +31,27 @@ function createWindow() {
     }
   });
 
-  win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+  // OPG_QUERY="skipmenu=1&bot=1" (dev) passes URL flags to the page.
+  const query = Object.fromEntries(new URLSearchParams(process.env.OPG_QUERY || '').entries());
+  win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'), { query });
   win.once('ready-to-show', () => win.show());
 
   // Dev/CI aid: OPG_SCREENSHOT=/path/out.png captures the window after OPG_SCREENSHOT_DELAY ms and quits.
+  // OPG_FRAMES=N OPG_FRAME_MS=50 writes a numbered PNG sequence instead (for gifs).
   if (process.env.OPG_SCREENSHOT) {
     win.webContents.once('did-finish-load', () => {
       setTimeout(async () => {
+        const fs = require('fs');
+        const frames = Number(process.env.OPG_FRAMES || 1);
+        const frameMs = Number(process.env.OPG_FRAME_MS || 50);
         try {
-          const img = await win.webContents.capturePage();
-          require('fs').writeFileSync(process.env.OPG_SCREENSHOT, img.toPNG());
-          console.log('screenshot written', process.env.OPG_SCREENSHOT);
+          for (let i = 0; i < frames; i++) {
+            const img = await win.webContents.capturePage();
+            const out = frames === 1 ? process.env.OPG_SCREENSHOT : process.env.OPG_SCREENSHOT.replace('%d', String(i).padStart(4, '0'));
+            fs.writeFileSync(out, img.toPNG());
+            if (frames > 1) await new Promise((r) => setTimeout(r, frameMs));
+          }
+          console.log('screenshot(s) written', process.env.OPG_SCREENSHOT);
         } catch (e) { console.error('screenshot failed', e); }
         app.quit();
       }, Number(process.env.OPG_SCREENSHOT_DELAY || 8000));

@@ -165,3 +165,18 @@ Caveats (this machine's toolchain):
 `build/icon.png` (1024), `build/icon.icns` (via `iconutil`, macOS only), `build/icon.ico`,
 `public/favicon.png` (64), `public/icon.png` (512), the iOS `AppIcon` 1024 png and the Android
 mipmaps. Run it after `npx cap add ...` so the native projects receive their icons.
+
+## Dev hooks in the Electron shell
+
+* `OPG_QUERY="skipmenu=1&bot=1&seed=11" npx electron .` passes URL flags to the page
+  (`bot=1` is the dev autopilot, `t=<ms>` starts late in the night, `seed=<n>` fixes the map).
+* `OPG_SCREENSHOT=/tmp/out.png OPG_SCREENSHOT_DELAY=8000 npx electron .` captures the window
+  and quits; add `OPG_FRAMES=260 OPG_FRAME_MS=40` with `%d` in the path for a PNG sequence
+  (this is how `opg.gif` was recorded, then encoded with ffmpeg).
+
+## Known caveats
+
+* The canvas is centred by CSS (`#game` is a flex container) rather than Phaser's
+  `autoCenter`, because WKWebView reports a stale layout at first paint and Phaser's margins
+  stuck to it. The scale manager is also refreshed a few times after boot.
+* Audio on iOS/Android starts after the first tap (the menu says so); the menu music begins then.
