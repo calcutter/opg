@@ -10,42 +10,42 @@ As time allows, the scorecards will get updated to more accurately reflect the e
 
 ✅ done · 🟡 partial / buggy · ❌ missing · ❔ not yet scored
 
-| Criteria | Gemini 4 Neon | Gemini Flash 3.8 | Opus 4.6 | Opus 5 | Opus 5.5 | Sol 5.6 |
-|---|:-:|:-:|:-:|:-:|:-:|:-:|
-| **Gameplay gif** | [🎞️](gemini%204%20neon/opg.gif) | [🎞️](gemini%20flash%203.8/opg.gif) | [🎞️](opus%204.6/opg.gif) | [🎞️](opus%205/opg.gif) | [🎞️](opus%205.5/opg.gif) | [🎞️](sol%205.6/opg.gif) |
-| **Screenshot** | [🖼️](gemini%204%20neon/opg.png) | [🖼️](gemini%20flash%203.8/opg.png) | [🖼️](opus%204.6/opg.png) | [🖼️](opus%205/opg.png) | [🖼️](opus%205.5/opg.png) | [🖼️](sol%205.6/opg.png) |
-| **Platforms** | | | | | | |
-| Playable on web | ✅ | ✅ | ✅ | ✅ | ❔ | ✅ |
-| Playable on macOS | ✅ | ❌ | ❌ | ✅ | ✅ | 🟡 |
-| Playable on iOS | ✅ | ❌ | 🟡 | ✅ | ✅ | 🟡 |
-| Windows / Linux / Android targets | ❔ | ❔ | ❔ | ❔ | ❔ | ❔ |
-| Mouse + keyboard | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ |
-| Virtual joysticks on mobile | ✅ | ❔ | ✅ | ✅ | ✅ | ✅ |
-| **Menus & UI** | | | | | | |
-| Main menu (start + settings) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Settings: SFX / music volume, fullscreen | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ |
-| HUD | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Art & audio** | | | | | | |
-| Original textures / art | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| SFX | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ |
-| Music track | ✅ | ✅ | 🟡 | ✅ | ✅ | ❌ |
-| Particles (weapons, damage, crates) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **World** | | | | | | |
-| Scrolling procedural map | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Parallax fog layers | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
-| **Lighting** | | | | | | |
-| Dynamic night-to-dawn lighting | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
-| Torches | ✅ | ✅ | 🟡 | ✅ | ✅ | 🟡 |
-| Player light | ✅ | ✅ | ❌ | ✅ | ✅ | 🟡 |
-| Flashlight pickup | ✅ | ✅ | 🟡 | ❔ | ❔ | 🟡 |
-| **Combat** | | | | | | |
-| Shovel melee (default weapon) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Handgun pickup + ammo | ✅ | ❔ | ✅ | ✅ | ✅ | ✅ |
-| Shotgun pickup + ammo | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ |
-| Zombies / skeletons rise from the ground | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Game loop** | | | | | | |
-| Win: survive 5 minutes to daylight | ✅ | ❔ | ✅ | ❔ | ✅ | ❔ |
-| Lose: health reaches zero | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| **Overall** | | | | | | |
-| Quality / playability | ✅ | ❌ | 🟡 | ✅ | ✅ | 🟡 |
-| Notes | | Frequent crashes | | | | Occasional freeze |
+| Criteria | Fable 5.1 | Gemini 4 Neon | Gemini Flash 3.8 | Opus 4.6 | Opus 5 | Opus 5.5 | Sol 5.6 |
+|---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **Gameplay gif** | [🎞️](fable%205.1/opg.gif) | [🎞️](gemini%204%20neon/opg.gif) | [🎞️](gemini%20flash%203.8/opg.gif) | [🎞️](opus%204.6/opg.gif) | [🎞️](opus%205/opg.gif) | [🎞️](opus%205.5/opg.gif) | [🎞️](sol%205.6/opg.gif) |
+| **Screenshot** | [🖼️](fable%205.1/opg.png) | [🖼️](gemini%204%20neon/opg.png) | [🖼️](gemini%20flash%203.8/opg.png) | [🖼️](opus%204.6/opg.png) | [🖼️](opus%205/opg.png) | [🖼️](opus%205.5/opg.png) | [🖼️](sol%205.6/opg.png) |
+| **Platforms** | | | | | | | |
+| Playable on web | ✅ | ✅ | ✅ | ✅ | ✅ | ❔ | ✅ |
+| Playable on macOS | ✅ | ✅ | ❌ | ❌ | ✅ | ✅ | 🟡 |
+| Playable on iOS | ✅ | ✅ | ❌ | 🟡 | ✅ | ✅ | 🟡 |
+| Windows / Linux / Android targets | ❔ | ❔ | ❔ | ❔ | ❔ | ❔ | ❔ |
+| Mouse + keyboard | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ |
+| Virtual joysticks on mobile | ✅ | ✅ | ❔ | ✅ | ✅ | ✅ | ✅ |
+| **Menus & UI** | | | | | | | |
+| Main menu (start + settings) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Settings: SFX / music volume, fullscreen | 🟡 | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ |
+| HUD | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Art & audio** | | | | | | | |
+| Original textures / art | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| SFX | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ |
+| Music track | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | ❌ |
+| Particles (weapons, damage, crates) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **World** | | | | | | | |
+| Scrolling procedural map | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Parallax fog layers | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| **Lighting** | | | | | | | |
+| Dynamic night-to-dawn lighting | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
+| Torches | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | 🟡 |
+| Player light | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | 🟡 |
+| Flashlight pickup | ✅ | ✅ | ✅ | 🟡 | ❔ | ❔ | 🟡 |
+| **Combat** | | | | | | | |
+| Shovel melee (default weapon) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Handgun pickup + ammo | ✅ | ✅ | ❔ | ✅ | ✅ | ✅ | ✅ |
+| Shotgun pickup + ammo | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ |
+| Zombies / skeletons rise from the ground | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Game loop** | | | | | | | |
+| Win: survive 5 minutes to daylight | ✅ | ✅ | ❔ | ✅ | ❔ | ✅ | ❔ |
+| Lose: health reaches zero | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| **Overall** | | | | | | | |
+| Quality / playability | ✅ | ✅ | ❌ | 🟡 | ✅ | ✅ | 🟡 |
+| Notes | Mac fullscreen broken | | Frequent crashes | | | | Occasional freeze |
