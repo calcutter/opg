@@ -32,7 +32,7 @@ As time allows, the scorecards will get updated to more accurately reflect the e
 | Particles (weapons, damage, crates) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **World** | | | | | | | |
 | Scrolling procedural map | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Parallax fog layers | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
+| Parallax fog layers | ❌ | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
 | **Lighting** | | | | | | | |
 | Dynamic night-to-dawn lighting | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | ❌ |
 | Torches | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | 🟡 |
