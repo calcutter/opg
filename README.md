@@ -48,5 +48,5 @@ As time allows, the scorecards will get updated to more accurately reflect the e
 | Lose: health reaches zero | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Overall** | | | | | | | | |
 | Quality / playability | ✅ | ✅ | ❌ | 🟡 | ✅ | ✅ | 🟡 | ✅ |
-| Dev speed | ✅ | ⚡ | ⚡ | 🟡 | 🟡 | ✅ | ❌ | ⚡ |
+| Dev speed | ✅ | ⚡ | ✅ | 🟡 | 🟡 | ✅ | ❌ | ⚡ |
 | Notes | Mac fullscreen broken | | Frequent crashes | | | | Occasional freeze | |
