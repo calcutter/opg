@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#070e12">
+  <title>OPG</title>
+  <link rel="icon" type="image/png" href="./icon.png">
+</head>
+<body>
+  <main id="frame">
+    <canvas id="cover" width="1440" height="900" aria-hidden="true"></canvas>
+    <div id="game" aria-label="OPG game"></div>
+    <div id="shade" aria-hidden="true"></div>
+    <section id="front" class="screen">
+      <div class="hero">
+        <p class="eyebrow"><i></i> THE LAST NIGHT AT <span>ALDER PASS</span></p>
+        <h1>OPG<span>.</span></h1>
+        <p class="premise">The village went quiet at sundown.<br>Stay alive until it sees daylight again.</p>
+        <div class="menu-actions">
+          <button id="start" class="primary">Start run <b aria-hidden="true">↗</b></button>
+          <button id="settings">Settings <b aria-hidden="true">＋</b></button>
+        </div>
+      </div>
+      <span class="location"><b></b> ALDER PASS <i></i> 03:55</span>
+      <p id="front-controls" class="footnote">WASD TO MOVE <i></i> MOUSE TO AIM &amp; ATTACK</p>
+    </section>
+    <section id="hud" class="screen" hidden aria-label="Game status">
+      <div class="vitals hud-panel">
+        <div class="vitals-title"><span>VITALS</span><strong id="health-value">100</strong></div>
+        <div class="health-track" role="meter" aria-label="Health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><div id="health-bar"></div></div>
+      </div>
+      <div class="clock hud-panel">
+        <div class="clock-label"><span aria-hidden="true">◒</span> UNTIL SUNRISE</div>
+        <strong id="time-value">05:00</strong>
+        <div class="dawn-track"><div id="dawn-bar"></div></div>
+      </div>
+      <div class="hud-right"><div class="kill-count"><strong id="kills">0</strong> SLAIN</div><button id="pause" aria-label="Pause game" title="Pause (Escape)">Ⅱ</button></div>
+      <p id="notice" role="status"></p>
+      <div id="loadout" aria-label="Weapons">
+        <button data-weapon="shovel" aria-label="Shovel, key 1" title="Shovel (1)"><kbd>1</kbd><span>SHOVEL</span><strong>∞</strong></button>
+        <button data-weapon="handgun" aria-label="Handgun, key 2" title="Handgun (2)"><kbd>2</kbd><span>HANDGUN</span><strong>–</strong></button>
+        <button data-weapon="shotgun" aria-label="Shotgun, key 3" title="Shotgun (3)"><kbd>3</kbd><span>SHOTGUN</span><strong>–</strong></button>
+      </div>
+      <div id="move-pad" class="pad move-pad" aria-label="Movement joystick"><div class="stick"></div><span>MOVE</span></div>
+      <div id="aim-pad" class="pad aim-pad" aria-label="Aim and attack joystick"><div class="stick"></div><span>AIM &amp; ATTACK</span></div>
+    </section>
+    <section id="dialog" class="screen modal" hidden>
+      <div class="dialog-body" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+        <p class="eyebrow"><i></i> <span>ALDER PASS</span></p>
+        <h2 id="dialog-title"></h2>
+        <div id="settings-content" hidden>
+          <label for="music-volume">Music <output id="music-value"></output></label>
+          <input id="music-volume" type="range" min="0" max="100" step="1">
+          <label for="sfx-volume">Sound effects <output id="sfx-value"></output></label>
+          <input id="sfx-volume" type="range" min="0" max="100" step="1">
+          <label id="display-label" for="display-mode">Display
+            <select id="display-mode"><option value="windowed">Windowed</option><option value="full">Fullscreen</option></select>
+          </label>
+        </div>
+        <p id="dialog-detail" hidden></p>
+        <div id="dialog-actions" class="menu-actions"></div>
+      </div>
+    </section>
+  </main>
+  <aside id="rotate"><span aria-hidden="true">↻</span><strong>Rotate to play</strong><p>OPG is played in landscape.</p></aside>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

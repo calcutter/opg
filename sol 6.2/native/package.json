@@ -1,0 +1,24 @@
+{
+  "name": "opg-native",
+  "productName": "OPG",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Desktop and mobile wrappers for OPG",
+  "main": "desktop.cjs",
+  "scripts": {
+    "desktop": "electron .",
+    "package:desktop": "node package-desktop.mjs",
+    "sync:mobile": "cap sync",
+    "ios": "node run-ios.mjs"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.7.1",
+    "@capacitor/core": "8.7.1",
+    "@capacitor/ios": "8.7.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.7.1",
+    "@electron/packager": "20.3.1",
+    "electron": "45.7.0"
+  }
+}

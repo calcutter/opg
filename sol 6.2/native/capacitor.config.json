@@ -1,0 +1,13 @@
+{
+  "appId": "com.opg.sol62",
+  "appName": "OPG",
+  "webDir": "../dist",
+  "ios": {
+    "contentInset": "never",
+    "scrollEnabled": false,
+    "backgroundColor": "#080f13"
+  },
+  "android": {
+    "backgroundColor": "#080f13"
+  }
+}
