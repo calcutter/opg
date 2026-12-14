@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#070f20" />
+    <title>OPG</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23101933%27/%3E%3Cpath fill=%27%23ffcd67%27 fill-rule=%27evenodd%27 d=%27M8 4H24V7H27V25H24V28H8V25H5V7H8ZM12 10V22H20V10Z%27/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="frame">
+      <div id="game"></div>
+      <section id="menu">
+        <canvas id="land" width="480" height="300"></canvas>
+        <canvas id="air" width="480" height="300"></canvas>
+        <div class="title">
+          <canvas id="logo" width="204" height="72" aria-label="OPG"></canvas>
+          <div class="tag"><i></i>SURVIVE UNTIL DAWN<i></i></div>
+          <button id="start" class="gold">
+            <svg viewBox="0 0 12 12"><path d="M2 0h2v1h2v2h2v1h2v1h2v2h-2v1H8v1H6v2H4v1H2z" /></svg>Start
+          </button>
+          <button id="settings">
+            <svg viewBox="0 0 14 14">
+              <path
+                fill-rule="evenodd"
+                d="M5 0h4v2h2V1h2v2h-1v2h2v4h-2v2h1v2h-2v-1H9v2H5v-2H3v1H1v-2h1V9H0V5h2V3H1V1h2v1h2zM5 5v4h4V5z"
+              /></svg
+            >Settings
+          </button>
+        </div>
+      </section>
+      <section id="hud" hidden>
+        <div id="health">
+          <span class="heart"></span>
+          <div id="bar"><div></div></div>
+          <b id="hp"></b>
+        </div>
+        <div id="clock"><span id="timer"></span><small>UNTIL DAWN</small></div>
+        <div id="kills"><img id="skull" alt="" /> <span></span></div>
+        <button id="pause" aria-label="Pause">Ⅱ</button>
+        <div id="gear"></div>
+        <div id="notice"></div>
+        <div id="help"></div>
+        <div id="left" class="stick"><i></i></div>
+        <div id="right" class="stick"><i></i></div>
+        <div id="flash"></div>
+      </section>
+      <section id="overlay" hidden>
+        <div id="panel">
+          <h1></h1>
+          <div id="options">
+            <label>Sound FX <input type="range" min="0" max="100" id="sfx" /><output></output></label>
+            <label>Music <input type="range" min="0" max="100" id="music" /><output></output></label>
+            <button id="screen">Fullscreen</button>
+          </div>
+          <div id="stats"></div>
+          <button id="primary" class="gold"></button>
+          <button id="adjust">Settings</button>
+          <button id="exit">Main Menu</button>
+        </div>
+      </section>
+    </div>
+    <div id="rotate">Rotate your device to play</div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

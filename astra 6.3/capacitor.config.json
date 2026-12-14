@@ -1,0 +1,7 @@
+{
+  "appId": "game.opg.astra",
+  "appName": "OPG",
+  "webDir": "dist",
+  "backgroundColor": "#070f20",
+  "ios": { "contentInset": "never", "preferredContentMode": "mobile" }
+}
