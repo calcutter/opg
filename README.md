@@ -44,8 +44,8 @@ As time allows, the scorecards will get updated to more accurately reflect the e
 | Shotgun pickup + ammo | ✅ | ✅ | ✅ | 🟡 | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Zombies / skeletons rise from the ground | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Game loop** | | | | | | | | | |
-| Win: survive 5 minutes to daylight | ❔ | ✅ | ✅ | ❔ | ✅ | ❔ | ✅ | ❔ | ✅ |
-| Lose: health reaches zero | ❔ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Win: survive 5 minutes to daylight | ✅ | ✅ | ✅ | ❔ | ✅ | ❔ | ✅ | ❔ | ✅ |
+| Lose: health reaches zero | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | **Overall** | | | | | | | | | |
 | Quality / playability | ✅ | ✅ | ✅ | ❌ | 🟡 | ✅ | ✅ | 🟡 | ✅ |
 | Dev speed | ⚡⚡ | ✅ | ⚡ | ✅ | 🟡 | 🟡 | ✅ | ❌ | ⚡ |
