@@ -12,6 +12,7 @@ As time allows, the scorecards will get updated to more accurately reflect the e
 
 | Criteria | Astra 6.3 | Fable 5.1 | Gemini 4 Neon | Gemini Flash 3.8 | Opus 4.6 | Opus 5 | Opus 5.5 | Sol 5.6 | Sol 6.2 |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| **Play in browser** | [▶️](https://calcutter.github.io/opg/astra-6.3/) | [▶️](https://calcutter.github.io/opg/fable-5.1/) | [▶️](https://calcutter.github.io/opg/gemini-4-neon/) | [▶️](https://calcutter.github.io/opg/gemini-flash-3.8/) | [▶️](https://calcutter.github.io/opg/opus-4.6/) | [▶️](https://calcutter.github.io/opg/opus-5/) | [▶️](https://calcutter.github.io/opg/opus-5.5/) | [▶️](https://calcutter.github.io/opg/sol-5.6/) | [▶️](https://calcutter.github.io/opg/sol-6.2/) |
 | **Gameplay gif** | [🎞️](astra%206.3/opg.gif) | [🎞️](fable%205.1/opg.gif) | [🎞️](gemini%204%20neon/opg.gif) | [🎞️](gemini%20flash%203.8/opg.gif) | [🎞️](opus%204.6/opg.gif) | [🎞️](opus%205/opg.gif) | [🎞️](opus%205.5/opg.gif) | [🎞️](sol%205.6/opg.gif) | [🎞️](sol%206.2/opg.gif) |
 | **Screenshot** | [🖼️](astra%206.3/opg.png) | [🖼️](fable%205.1/opg.png) | [🖼️](gemini%204%20neon/opg.png) | [🖼️](gemini%20flash%203.8/opg.png) | [🖼️](opus%204.6/opg.png) | [🖼️](opus%205/opg.png) | [🖼️](opus%205.5/opg.png) | [🖼️](sol%205.6/opg.png) | [🖼️](sol%206.2/opg.png) |
 | **Platforms** | | | | | | | | | |
