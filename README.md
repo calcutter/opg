@@ -6,6 +6,8 @@ This effort originally started in April of 2026 but the games were built against
 
 As time allows, the scorecards will get updated to more accurately reflect the end result of each model's output. Similarly, new models will get added to the matrix over time.
 
+**[▶️ Play all the games in your browser](https://calcutter.github.io/opg/)**
+
 ## Scorecard
 
 ✅ done · 🟡 partial / buggy · ❌ missing · ❔ not yet scored · ⚡ very fast · ⚡⚡ extremely fast (dev speed)
